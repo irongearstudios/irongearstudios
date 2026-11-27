@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON GEAR STUDIOS — Официальный сайт</title>
+    <style>
+        body {
+            background-color: #08080a;
+            color: #d4d4d8;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(180deg, #141418 0%, #08080a 100%);
+            border-bottom: 2px solid #27272a;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        h1 {
+            color: #e4e4e7;
+            font-size: 2.2em;
+            letter-spacing: 4px;
+            margin: 0;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+        .tagline {
+            color: #71717a;
+            font-size: 0.95em;
+            margin-top: 10px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        .rec-badge {
+            display: inline-block;
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            padding: 3px 10px;
+            font-size: 0.8em;
+            margin-bottom: 15px;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0.3; }
+        }
+        .card {
+            background-color: #111114;
+            border: 1px solid #27272a;
+            border-left: 4px solid #991b1b;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        h2 {
+            color: #f4f4f5;
+            margin-top: 0;
+            letter-spacing: 1px;
+        }
+        .enemy-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .enemy {
+            background-color: #16161a;
+            border: 1px solid #27272a;
+            padding: 15px;
+        }
+        .enemy h3 {
+            margin: 0 0 8px 0;
+            color: #e4e4e7;
+        }
+        .quote {
+            color: #a855f7;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #991b1b;
+            color: #fff;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            border: 1px solid #ef4444;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #27272a;
+            color: #52525b;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>IRON GEAR STUDIOS</h1>
+    <div class="tagline">ИНДИ-РАЗРАБОТКА // ХОРРОР-ВСЕЛЕННЫЕ // UNITY</div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <div class="rec-badge">● REC // TAPE 01 — В РАЗРАБОТКЕ</div>
+        <h2>БЕЗУМИЕ АРТУРА (ARTHUR'S MADNESS)</h2>
+        <p>Ресторан <strong>VCR Entertainment</strong> закрыт после серии необъяснимых трагедий. Основатели Артур Вэнс и Виктор Коул пытались создать идеальных роботов, но ошибка в коде разбудила в металле нечто куда более страшное.</p>
+        <p>Переживите ночную смену, следите за камерами, экономьте заряд фонарика и не попадайтесь на глаза тем, кто бродит в темноте.</p>
+        <a href="#coming-soon" class="btn" onclick="alert('Игра в активной разработке! Скоро выйдет демо-версия от Iron Gear Studios.')">СКОРО В РЕЛИЗЕ</a>
+    </div>
+
+    <h2>АРХИВ ОБЪЕКТОВ VCR</h2>
+    <div class="enemy-grid">
+        <div class="enemy">
+            <h3>01. БЕЛКА</h3>
+            <p>Передвигается по вентиляции и проверяет укрытия. Если спрятался в шкафу — задержи дыхание.</p>
+            <div class="quote">«Тебе бесполезно прятаться...»</div>
+        </div>
+        <div class="enemy">
+            <h3>02. МЕДВЕДЬ</h3>
+            <p>Плохо видит в темноте, но слышит каждый шорох. Не бегай рядом с ним и сиди тихо за автоматами.</p>
+            <div class="quote">«А стоять, я это слышал!»</div>
+        </div>
+        <div class="enemy">
+            <h3>03. ВОЛК</h3>
+            <p>Молниеносный охотник в длинных коридорах. Единственный шанс — ослепить вспышкой фонарика и свернуть за угол.</p>
+            <div class="quote">«Тебе не скрыться, убийца!»</div>
+        </div>
+        <div class="enemy">
+            <h3>04. СГУСТОК [АНОМАЛИЯ]</h3>
+            <p>Реагирует на свет фонарика и камеры наблюдения. Выключи свет и отвернись, если увидишь фиолетовые глаза.</p>
+            <div class="quote">«...ябет юьбу я — йотс, кат...»</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 IRON GEAR STUDIOS. Все права защищены.<br>
+    VCR Entertainment Universe — Часть I
+</footer>
+
+</body>
+</html>
