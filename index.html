@@ -3,338 +3,185 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IRON GEAR STUDIOS // TERMINAL v2.4</title>
+    <title>IRON GEAR STUDIOS</title>
     <style>
-        :root {
-            --accent: #ef4444;
-            --accent-dark: #991b1b;
-            --accent-glow: rgba(239, 68, 68, 0.25);
-            --text-main: #e4e4e7;
-            --bg-dark: #050507;
-            --panel-bg: #0c0c10;
-        }
-        body.nv-mode {
-            --accent: #22c55e;
-            --accent-dark: #15803d;
-            --accent-glow: rgba(34, 197, 94, 0.25);
-            --text-main: #bbf7d0;
-        }
-        * { box-sizing: border-box; }
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Courier New', Courier, monospace;
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
+        }
+        body {
+            background-color: #09090b;
+            color: #e4e4e7;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.6;
-            overflow-x: hidden;
-            transition: color 0.3s;
+            -webkit-font-smoothing: antialiased;
         }
-        /* VHS полосы и виньетка */
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.4) 50%),
-                        radial-gradient(circle, transparent 60%, rgba(0,0,0,0.85) 100%);
-            background-size: 100% 3px, 100% 100%;
-            z-index: 999;
-            pointer-events: none;
-        }
-        .top-bar {
-            background: #09090c;
-            border-bottom: 1px solid #27272a;
-            padding: 10px 20px;
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.8em;
-            color: #71717a;
-        }
-        .nv-toggle {
-            background: transparent;
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            padding: 4px 10px;
-            font-family: inherit;
-            font-size: 0.85em;
-            cursor: pointer;
-            font-weight: bold;
-        }
-        header {
-            background: radial-gradient(circle at center, #16161d 0%, var(--bg-dark) 100%);
-            border-bottom: 2px solid var(--accent-dark);
-            padding: 45px 20px;
-            text-align: center;
-        }
-        .gears {
-            font-size: 2.6em;
-            color: #a1a1aa;
-            letter-spacing: -6px;
-            margin-bottom: 10px;
-            cursor: pointer;
-            user-select: none;
-        }
-        .gear-1 { display: inline-block; animation: spin 10s linear infinite; }
-        .gear-2 { display: inline-block; animation: spin-rev 10s linear infinite; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        @keyframes spin-rev { 100% { transform: rotate(-360deg); } }
-        h1 {
-            font-size: 2.1em;
-            letter-spacing: 5px;
-            margin: 5px 0;
-            text-shadow: 2px 0 var(--accent), -2px 0 #3b82f6;
-        }
-        .tagline {
-            color: #71717a;
-            font-size: 0.85em;
-            letter-spacing: 2px;
-        }
-        .container {
-            max-width: 880px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 25px 15px;
-        }
-        .rec-badge {
-            display: inline-block;
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 3px 10px;
-            font-size: 0.8em;
-            font-weight: bold;
-            margin-bottom: 12px;
-            animation: blink 1.2s infinite;
-        }
-        @keyframes blink { 50% { opacity: 0.2; } }
-        .card {
-            background-color: var(--panel-bg);
-            border: 1px solid #27272a;
-            border-left: 4px solid var(--accent);
-            padding: 22px;
-            margin-bottom: 28px;
-            box-shadow: 0 0 25px var(--accent-glow);
-        }
-        h2 {
-            margin-top: 0;
-            letter-spacing: 2px;
-            border-bottom: 1px dashed #27272a;
-            padding-bottom: 8px;
-            font-size: 1.3em;
-        }
-        /* Интерактивный пульт охраны и карта */
-        .cctv-wrapper {
-            background: #08080b;
-            border: 2px solid #3f3f46;
-            padding: 18px;
-            margin-bottom: 30px;
-        }
-        .cctv-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-        }
-        @media (min-width: 650px) {
-            .cctv-grid { grid-template-columns: 1.4fr 1fr; }
-        }
-        .cctv-screen {
-            background: #020203;
-            border: 1px solid #27272a;
-            padding: 16px;
-            min-height: 160px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
-        }
-        .cam-header {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8em;
-            color: #71717a;
+            padding: 24px 20px;
             border-bottom: 1px solid #18181b;
-            padding-bottom: 6px;
         }
-        .cam-text {
-            margin: 12px 0;
-            font-size: 0.95em;
-            color: #22c55e;
-        }
-        .cam-footer {
-            font-size: 0.8em;
-            color: var(--accent);
-        }
-        /* Схема ресторана */
-        .map-box {
-            border: 1px solid #27272a;
-            background: #050507;
-            padding: 12px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-        .room-btn {
-            background: #121217;
-            border: 1px solid #3f3f46;
-            color: #a1a1aa;
-            padding: 12px 8px;
-            font-family: inherit;
-            font-size: 0.8em;
-            cursor: pointer;
-            text-align: center;
-            transition: 0.2s;
-        }
-        .room-btn.active {
-            background: var(--accent-dark);
-            border-color: var(--accent);
+        .logo {
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 1.05em;
             color: #fff;
-            font-weight: bold;
         }
-        /* Карточки врагов */
-        .enemy-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-            margin-bottom: 30px;
-        }
-        .enemy {
-            background-color: var(--panel-bg);
-            border: 1px solid #27272a;
-            padding: 18px;
-            position: relative;
-        }
-        .enemy h3 { margin: 0 0 8px 0; color: #fff; }
-        .danger {
+        .nav-tag {
             font-size: 0.75em;
-            color: var(--accent);
-            border: 1px solid var(--accent-dark);
-            padding: 2px 6px;
+            color: #71717a;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .hero {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 90px 20px 70px 20px;
+        }
+        .status {
             display: inline-block;
-            margin-bottom: 8px;
+            font-size: 0.75em;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #a1a1aa;
+            text-transform: uppercase;
+            margin-bottom: 16px;
         }
-        .quote {
-            color: #a855f7;
-            font-style: italic;
-            font-size: 0.88em;
-            margin-top: 10px;
+        .hero h1 {
+            font-size: 3em;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #ffffff;
+            line-height: 1.1;
+            margin-bottom: 20px;
         }
-        /* Секретный архив */
-        .secret-box {
-            background: var(--panel-bg);
-            border: 1px dashed #52525b;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        input {
-            background: #040406;
-            border: 1px solid #52525b;
-            color: var(--accent);
-            padding: 10px;
-            font-family: inherit;
-            text-align: center;
-            width: 210px;
-            margin-bottom: 10px;
-            font-size: 1em;
+        .hero p {
+            max-width: 580px;
+            font-size: 1.1em;
+            color: #a1a1aa;
+            margin-bottom: 32px;
         }
         .btn {
-            background-color: var(--accent-dark);
-            color: #fff;
-            padding: 10px 20px;
-            font-weight: bold;
-            border: 1px solid var(--accent);
-            cursor: pointer;
-            font-family: inherit;
-        }
-        #secret-file {
-            display: none;
-            margin-top: 15px;
-            padding: 15px;
-            background: #140707;
-            border: 1px solid var(--accent);
-            color: #fca5a5;
-            text-align: left;
+            display: inline-block;
+            background-color: #ffffff;
+            color: #09090b;
+            padding: 14px 28px;
             font-size: 0.9em;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.2s;
         }
-        /* Планы студии */
-        .roadmap {
+        .btn:hover {
+            background-color: #d4d4d8;
+        }
+        .section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            border-top: 1px solid #18181b;
+        }
+        .section-title {
+            font-size: 0.8em;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: #71717a;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 12px;
+            gap: 20px;
         }
-        .road-item {
-            background: #0a0a0d;
-            border: 1px solid #27272a;
-            padding: 15px;
+        .card {
+            background-color: #111114;
+            border: 1px solid #1f1f23;
+            padding: 24px;
+            border-radius: 6px;
+        }
+        .card h3 {
+            font-size: 1.15em;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: 0.9em;
+            color: #a1a1aa;
+        }
+        .quote {
+            margin-top: 14px;
             font-size: 0.85em;
+            color: #71717a;
+            font-style: italic;
         }
         footer {
-            text-align: center;
+            max-width: 1000px;
+            margin: 40px auto 0 auto;
             padding: 30px 20px;
-            border-top: 1px solid #27272a;
+            border-top: 1px solid #18181b;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.85em;
             color: #52525b;
-            font-size: 0.8em;
+        }
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2em; }
         }
     </style>
 </head>
 <body>
 
-<div class="top-bar">
-    <span>SYS: VCR-OS // ЗВУК ВКЛ</span>
-    <button class="nv-toggle" id="nv-btn">[ РЕЖИМ ПНВ ]</button>
+<nav>
+    <div class="logo">IRON GEAR</div>
+    <div class="nav-tag">GAME STUDIO</div>
+</nav>
+
+<div class="hero">
+    <div class="status">В РАЗРАБОТКЕ // UNITY</div>
+    <h1>Безумие Артура</h1>
+    <p>Психологический хоррор от первого лица во вселенной VCR Entertainment. Раскройте тайну закрытого ресторана, где ошибка в коде навсегда изменила грань между металлом и жизнью.</p>
+    <a href="#objects" class="btn">ОБЗОР ПРОЕКТА</a>
 </div>
 
-<header>
-    <div class="gears" id="gear-sound" title="Нажми для проверки механизма">
-        <span class="gear-1">⚙</span><span class="gear-2">⚙</span>
+<div class="section" id="objects">
+    <div class="section-title">Антагонисты // VCR Entertainment</div>
+    <div class="grid">
+        <div class="card">
+            <h3>Белка</h3>
+            <p>Использует вентиляционные шахты и проверяет укрытия. Задержите дыхание, если она рядом.</p>
+            <div class="quote">«Тебе бесполезно прятаться...»</div>
+        </div>
+        <div class="card">
+            <h3>Медведь</h3>
+            <p>Ориентируется на малейший шум в темноте. Не бегите, когда слышите его тяжёлые шаги.</p>
+            <div class="quote">«А стоять, я это слышал!»</div>
+        </div>
+        <div class="card">
+            <h3>Волк</h3>
+            <p>Стремительно преследует цель по коридорам. Используйте вспышку фонарика, чтобы выиграть секунды.</p>
+            <div class="quote">«Тебе не скрыться, убийца!»</div>
+        </div>
+        <div class="card">
+            <h3>Сгусток</h3>
+            <p>Аномалия, реагирующая на свет и камеры. Отключите фонарик и не смотрите на фиолетовые глаза.</p>
+            <div class="quote">«...ябет юьбу я — йотс, кат...»</div>
+        </div>
     </div>
-    <h1>IRON GEAR STUDIOS</h1>
-    <div class="tagline">ИНДИ-РАЗРАБОТКА // ХОРРОР-ВСЕЛЕННЫЕ // UNITY</div>
-</header>
+</div>
 
-<div class="container">
-    <div class="card">
-        <div class="rec-badge">● REC // TAPE 01 — В РАЗРАБОТКЕ</div>
-        <h2>БЕЗУМИЕ АРТУРА (ARTHUR'S MADNESS)</h2>
-        <p>Ресторан <strong>VCR Entertainment</strong> закрыт после серии необъяснимых трагедий. Основатели Артур Вэнс и Виктор Коул пытались создать идеальных роботов, но ошибка в коде разбудила в металле нечто куда более страшное.</p>
-        <p>Переживите ночную смену, следите за камерами, экономьте заряд фонарика и не попадайтесь на глаза тем, кто бродит в темноте.</p>
-        <button class="btn" id="info-btn">СТАТУС РАЗРАБОТКИ</button>
-    </div>
+<footer>
+    <div>© 2026 IRON GEAR STUDIOS</div>
+    <div>Сделано на Unity</div>
+</footer>
 
-    <h2>ПУЛЬТ ОХРАНЫ VCR [CCTV]</h2>
-    <div class="cctv-wrapper">
-        <div class="cctv-grid">
-            <div class="cctv-screen">
-                <div class="cam-header">
-                    <span id="cam-title">CAM 01: ГЛАВНЫЙ ЗАЛ</span>
-                    <span id="cam-sig">СИГНАЛ: 98%</span>
-                </div>
-
-
-АРХИВ ОБЪЕКТОВ VCR
-
-
-УГРОЗА: ВЕНТИЛЯЦИЯ
-01. БЕЛКА
-Передвигается по шахтам и проверяет укрытия. Если спрятался в шкафу — задержи дыхание.
-«Тебе бесполезно прятаться...»
-
-
-УГРОЗА: АКУСТИКА
-02. МЕДВЕДЬ
-Плохо видит в темноте, но слышит каждый шорох. Не бегай рядом с ним и сиди тихо за автоматами.
-«А стоять, я это слышал!»
-
-
-УГРОЗА: СКОРОСТЬ
-03. ВОЛК
-Молниеносный охотник в длинных коридорах. Ослепи его вспышкой фонарика и сверни за угол.
-«Тебе не скрыться, убийца!»
-
-
-УГРОЗА: АНОМАЛИЯ
-04. СГУСТОК
-Реагирует на свет фонарика и камеры. Выключи свет и отвернись, если увидишь фиолетовые глаза.
-«...ябет юьбу я — йотс, кат...»
-
-ЗАСЕКРЕЧЕННЫЙ АРХИВ ДИРЕКТОРА
-Введите секретный код доступа сотрудника VCR:
+</body>
+</html>
